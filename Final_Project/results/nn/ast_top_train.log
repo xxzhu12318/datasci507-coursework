@@ -1,0 +1,74 @@
+W1209 14:08:54.224000 37486 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[transformers] You passed `num_labels=29` which is incompatible to the `id2label` map of length `527`.
+
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+
+[transformers] You passed `num_labels=29` which is incompatible to the `id2label` map of length `527`.
+
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+
+[transformers] You passed `num_labels=29` which is incompatible to the `id2label` map of length `527`.
+
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+
+[transformers] You passed `num_labels=29` which is incompatible to the `id2label` map of length `527`.
+
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+
+[transformers] You passed `num_labels=29` which is incompatible to the `id2label` map of length `527`.
+
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+
+[ast_top] trainable parameters: 14.2 M
+[ast_top fold 0] ep  1 train 1.783  val loss 2.829 acc 0.373 f1 0.289  (89s)
+[ast_top fold 0] ep  2 train 0.995  val loss 2.989 acc 0.329 f1 0.275  (98s)
+[ast_top fold 0] ep  3 train 0.884  val loss 2.538 acc 0.397 f1 0.298  (178s)
+[ast_top fold 0] ep  4 train 0.826  val loss 3.013 acc 0.389 f1 0.285  (98s)
+[ast_top fold 0] ep  5 train 0.798  val loss 2.679 acc 0.385 f1 0.273  (93s)
+[ast_top fold 0] ep  6 train 0.743  val loss 2.742 acc 0.385 f1 0.313  (88s)
+[ast_top fold 0] ep  7 train 0.739  val loss 2.746 acc 0.377 f1 0.287  (88s)
+[ast_top fold 0] ep  8 train 0.724  val loss 2.806 acc 0.373 f1 0.285  (88s)
+[ast_top fold 0] ep  9 train 0.710  val loss 2.758 acc 0.373 f1 0.295  (88s)
+[ast_top fold 0] TEST acc 0.459 f1 0.384 (best epoch 6)
+[ast_top] trainable parameters: 14.2 M
+[ast_top fold 1] ep  1 train 1.762  val loss 3.467 acc 0.209 f1 0.213  (89s)
+[ast_top fold 1] ep  2 train 0.996  val loss 3.089 acc 0.237 f1 0.226  (88s)
+[ast_top fold 1] ep  3 train 0.891  val loss 3.039 acc 0.300 f1 0.254  (88s)
+[ast_top fold 1] ep  4 train 0.857  val loss 2.815 acc 0.292 f1 0.242  (88s)
+[ast_top fold 1] ep  5 train 0.789  val loss 2.944 acc 0.281 f1 0.218  (88s)
+[ast_top fold 1] ep  6 train 0.743  val loss 2.849 acc 0.300 f1 0.236  (88s)
+[ast_top fold 1] TEST acc 0.410 f1 0.321 (best epoch 3)
+[ast_top] trainable parameters: 14.2 M
+[ast_top fold 2] ep  1 train 1.783  val loss 3.000 acc 0.313 f1 0.313  (89s)
+[ast_top fold 2] ep  2 train 1.034  val loss 2.870 acc 0.298 f1 0.335  (89s)
+[ast_top fold 2] ep  3 train 0.908  val loss 2.916 acc 0.310 f1 0.341  (89s)
+[ast_top fold 2] ep  4 train 0.831  val loss 3.003 acc 0.337 f1 0.356  (89s)
+[ast_top fold 2] ep  5 train 0.826  val loss 2.882 acc 0.302 f1 0.284  (89s)
+[ast_top fold 2] ep  6 train 0.793  val loss 3.072 acc 0.310 f1 0.348  (89s)
+[ast_top fold 2] ep  7 train 0.735  val loss 2.693 acc 0.325 f1 0.366  (89s)
+[ast_top fold 2] ep  8 train 0.739  val loss 2.811 acc 0.337 f1 0.353  (89s)
+[ast_top fold 2] ep  9 train 0.728  val loss 2.793 acc 0.349 f1 0.357  (89s)
+[ast_top fold 2] ep 10 train 0.707  val loss 2.629 acc 0.345 f1 0.352  (89s)
+[ast_top fold 2] TEST acc 0.401 f1 0.352 (best epoch 7)
+[ast_top] trainable parameters: 14.2 M
+[ast_top fold 3] ep  1 train 1.776  val loss 2.585 acc 0.336 f1 0.234  (88s)
+[ast_top fold 3] ep  2 train 1.006  val loss 2.511 acc 0.352 f1 0.223  (88s)
+[ast_top fold 3] ep  3 train 0.894  val loss 2.526 acc 0.308 f1 0.228  (88s)
+[ast_top fold 3] ep  4 train 0.825  val loss 2.818 acc 0.352 f1 0.221  (88s)
+[ast_top fold 3] TEST acc 0.313 f1 0.269 (best epoch 1)
+[ast_top] trainable parameters: 14.2 M
+[ast_top fold 4] ep  1 train 1.895  val loss 2.583 acc 0.405 f1 0.365  (89s)
+[ast_top fold 4] ep  2 train 1.040  val loss 2.472 acc 0.472 f1 0.379  (89s)
+[ast_top fold 4] ep  3 train 0.917  val loss 2.347 acc 0.472 f1 0.356  (89s)
+[ast_top fold 4] ep  4 train 0.850  val loss 2.242 acc 0.484 f1 0.389  (89s)
+[ast_top fold 4] ep  5 train 0.858  val loss 2.557 acc 0.476 f1 0.383  (89s)
+[ast_top fold 4] ep  6 train 0.815  val loss 2.398 acc 0.476 f1 0.404  (89s)
+[ast_top fold 4] ep  7 train 0.770  val loss 2.060 acc 0.516 f1 0.396  (89s)
+[ast_top fold 4] ep  8 train 0.768  val loss 2.372 acc 0.456 f1 0.361  (89s)
+[ast_top fold 4] ep  9 train 0.745  val loss 2.116 acc 0.508 f1 0.374  (89s)
+[ast_top fold 4] TEST acc 0.554 f1 0.384 (best epoch 6)

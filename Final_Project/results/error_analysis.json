@@ -62,7 +62,18 @@
    "tapes_acc_ge_0.8": 0.4383561643835616,
    "errors_to_similar_sr_species": 0.5997638724911453
   },
-  "AST fine-tuned": {
+  "AST fine-tuned (last 2 layers)": {
+   "acc_by_train_tapes": {
+    "1": 0.335,
+    "2": 0.219,
+    "3-4": 0.464,
+    "5+": 0.611
+   },
+   "tapes_acc0": 0.2534246575342466,
+   "tapes_acc_ge_0.8": 0.4520547945205479,
+   "errors_to_similar_sr_species": 0.6729281767955801
+  },
+  "AST fine-tuned (all layers)": {
    "acc_by_train_tapes": {
     "1": 0.373,
     "2": 0.247,

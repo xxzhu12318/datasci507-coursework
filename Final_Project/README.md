@@ -1,6 +1,6 @@
-# Do Audio Foundation Models Really Hear Whales?
+# Hand-Crafted versus Learned Features for Marine Mammal Sound Classification on Unseen Recordings
 
-DATASCI 507 final project. It runs Hugging Face audio models on the Watkins marine-mammal sound dataset and checks how well they can tell 31 species apart. It also measures how much of the reported accuracy comes from **shortcuts**, such as the recording's sample rate and clip length, or clips from the same tape appearing in both train and test, rather than from the animal's voice.
+DATASCI 507 final project (report: `report/main.tex`). It compares MFCC features with an SVM, a CNN trained from scratch, frozen AST and CLAP embeddings, and a fine-tuned AST on the Watkins marine-mammal sound dataset, with test tapes never seen in training. It also measures how much of the reported accuracy comes from **shortcuts**, such as the recording's sample rate and clip length, or clips from the same tape appearing in both train and test, rather than from the animal's voice.
 
 ## Data and models
 | | Hugging Face ID |
@@ -33,12 +33,15 @@ python src/frozen_eval.py     # metadata tree, MFCC+SVM, frozen AST/CLAP+SVM -> 
 python src/cache_fbank.py     # 128-bin log-mel input shared by CNN and AST -> results/fbank16k.npy (~400 MB)
 python src/train_nn.py --model cnn   # CNN from scratch, 5 folds -> results/nn/cnn_fold*.{json,csv}
 python src/train_nn.py --model ast   # fine-tuned AST, 5 folds  -> results/nn/ast_fold*.{json,csv}
+python src/train_nn.py --model ast_top  # AST, only the last 2 layers + head trained -> results/nn/ast_top_fold*
 python src/clap_prompts.py    # CLAP zero-shot: species names vs LLM-written call descriptions -> results/clap_prompts.json
 python src/summarize.py       # table, error analysis, figures -> results/final_table.csv, error_analysis.json, figures/fig5-8
 python proposal/render_pdf.py # proposal.md -> proposal.pdf (pandoc + Chrome)
 python src/make_workflow.py # one-slide workflow diagram -> figures/workflow.svg
 ```
-All random seeds are fixed to 0. The embeddings are cached in `results/emb_*.npz`, so you can rerun the classifiers without recomputing them. On an Apple M1 Max (MPS), the full pipeline takes about 15–20 minutes.
+Random seeds are fixed (0 for splits and classifiers; the fold number for neural-network training). The embeddings are cached in `results/emb_*.npz` (not in the repository; the scripts recompute them). On an Apple M1 Max (MPS), the scripts up to `frozen_eval.py` take about 15–20 minutes; the CNN takes about 1 h, the full AST fine-tuning about 4 h and `ast_top` about 1 h for all 5 folds. Use `python src/train_nn.py --model cnn --folds 0 --smoke` to test the neural-network pipeline in a few minutes.
+
+**Reproducibility check (2026-12-09).** A fresh clone of this repository in a new conda environment built only from `requirements.txt` ran `eda.py`, `folds.py`, `baselines.py`, `mfcc_beans.py`, `frozen_eval.py`, `cache_fbank.py` and the CNN smoke test without changes. `eda_clips.csv`, `clips_clean.csv`, `mfcc_beans.json` and `oof_frozen.csv` were byte-identical to the committed files, and `baselines.json` differed only in the timing fields. The full CNN and AST training runs were not repeated.
 
 ## Layout
 ```

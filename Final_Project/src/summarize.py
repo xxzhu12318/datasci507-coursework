@@ -23,11 +23,12 @@ from folds import K, RES, load_clean
 
 FIG = RES.parent / "figures"
 NAMES = {"metadata_tree": "Metadata tree", "mfcc44_svm": "MFCC + SVM", "cnn": "CNN (scratch)",
-         "clap_frozen_svm": "CLAP frozen + SVM", "ast_frozen_svm": "AST frozen + SVM", "ast": "AST fine-tuned"}
+         "clap_frozen_svm": "CLAP frozen + SVM", "ast_frozen_svm": "AST frozen + SVM", "ast_top": "AST fine-tuned (last 2 layers)",
+         "ast": "AST fine-tuned (all layers)"}
 
 df = load_clean()
 P = pd.read_csv(RES / "oof_frozen.csv")
-for m in ("cnn", "ast"):
+for m in ("cnn", "ast_top", "ast"):
     parts = [RES / "nn" / f"{m}_fold{k}_pred.csv" for k in range(K)]
     if all(p.exists() for p in parts):
         q = pd.concat([pd.read_csv(p) for p in parts])

@@ -1,7 +1,9 @@
 """Train a neural model on the shared tape-grouped folds (folds.py), one outer fold at a time.
 
   --model cnn : small CNN trained from scratch on the cached 128-bin log-mel input
-  --model ast : fine-tune MIT/ast-finetuned-audioset-10-10-0.4593 (all layers, new 29-way head)
+  --model ast     : fine-tune MIT/ast-finetuned-audioset-10-10-0.4593 (all layers, new 29-way head)
+  --model ast_top : same, but only the last 2 of the 12 transformer layers, the final layer norm
+                    and the head are trained; embeddings and layers 0-9 stay frozen (eval mode)
 
 Both read results/fbank16k.npy (cache_fbank.py), so they see identical inputs. Training uses the
 training tapes, early stopping / checkpoint selection uses macro-F1 on the inner validation tapes,
@@ -36,7 +38,9 @@ OUT = RES / "nn"
 CFG = {  # per-model hyper-parameters (fixed before looking at any test fold)
     "cnn": dict(bs=32, lr=1e-3, wd=1e-2, epochs=60, patience=10),
     "ast": dict(bs=8, lr=2e-5, head_lr=1e-3, wd=1e-2, epochs=12, patience=3),
+    "ast_top": dict(bs=8, lr=1e-4, head_lr=1e-3, wd=1e-2, epochs=12, patience=3, n_train_layers=2),
 }
+N_AST_LAYERS = 12
 
 
 class FbankSet(Dataset):
@@ -80,6 +84,11 @@ def build(model, n_classes):
     m = ASTForAudioClassification.from_pretrained(
         AST_ID, num_labels=n_classes, ignore_mismatched_sizes=True,
         hidden_dropout_prob=0.1, attention_probs_dropout_prob=0.1)
+    if model == "ast_top":  # freeze everything except the last layers, final layer norm and head
+        keep = [f"audio_spectrogram_transformer.layers.{i}." for i in range(N_AST_LAYERS - CFG[model]["n_train_layers"], N_AST_LAYERS)]
+        for n, p in m.named_parameters():
+            p.requires_grad = n.startswith("classifier") or "audio_spectrogram_transformer.layernorm" in n \
+                or any(s in n for s in keep)
     return m
 
 
@@ -106,9 +115,10 @@ def run_fold(model, k, X, y, df, classes, device):
     dl = lambda idx, train: DataLoader(FbankSet(X, y, idx, train), batch_size=cfg["bs"], shuffle=train, num_workers=0)
     Ltr, Lva, Lte = dl(tr, True), dl(va, False), dl(te, False)
     m = build(model, len(classes)).to(device)
-    if model == "ast":
+    if model.startswith("ast"):
         head = [p for n, p in m.named_parameters() if n.startswith("classifier")]
-        body = [p for n, p in m.named_parameters() if not n.startswith("classifier")]
+        body = [p for n, p in m.named_parameters() if not n.startswith("classifier") and p.requires_grad]
+        print(f"[{model}] trainable parameters: {sum(p.numel() for p in body + head) / 1e6:.1f} M", flush=True)
         opt = torch.optim.AdamW([{"params": body, "lr": cfg["lr"]}, {"params": head, "lr": cfg["head_lr"]}], weight_decay=cfg["wd"])
     else:
         opt = torch.optim.AdamW(m.parameters(), lr=cfg["lr"], weight_decay=cfg["wd"])
@@ -116,6 +126,11 @@ def run_fold(model, k, X, y, df, classes, device):
     hist, best, best_state, wait = [], -1.0, None, 0
     for ep in range(cfg["epochs"]):
         t0 = time.time(); m.train(); tl, n = 0.0, 0
+        if model == "ast_top":  # frozen part runs in eval mode (no dropout), like a fixed feature extractor
+            ast = m.audio_spectrogram_transformer
+            ast.embeddings.eval()
+            for layer in ast.layers[:N_AST_LAYERS - cfg["n_train_layers"]]:
+                layer.eval()
         for x, yy in Ltr:
             x, yy = x.to(device), yy.to(device)
             loss = F.cross_entropy(logits(m, x), yy, label_smoothing=0.1)

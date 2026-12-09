@@ -1,0 +1,43 @@
+@page { size: Letter; margin: 0.75in 0.85in; }
+body { font-family: "Latin Modern Roman", "CMU Serif", "Computer Modern", "Times New Roman", Times, serif;
+       font-size: 10.3pt; line-height: 1.26; max-width: none; margin: 0; color:#000; }
+header { text-align:center; margin-bottom: 12pt; }
+header h1.title { font-size: 15.5pt; font-weight: bold; margin: 0 0 8pt; line-height:1.25 }
+header p.author { font-size: 11pt; margin: 4pt 0; }
+header p.author:nth-of-type(2) { font-size: 11pt; }
+header sup { font-size: 7.5pt; line-height: 0; }
+header p.date { font-size: 11pt; margin: 10pt 0 0; }
+h2 { font-size: 12.5pt; margin: 12pt 0 4pt; }
+h3 { font-size: 11pt; margin: 8pt 0 3pt; }
+p, li { text-align: justify; margin: 0 0 8pt 0; hyphens: auto; }
+li { margin: 0 0 4pt 0; }
+ul, ol { margin: 2pt 0 8pt 0; }
+ul, ol { margin: 2pt 0; padding-left: 20pt; }
+li > ul { margin: 1pt 0; }
+/* booktabs-style tables */
+table { border-collapse: collapse; margin: 6pt auto; font-size: 9pt; page-break-inside: avoid; }
+caption { caption-side: top; font-size: 9pt; margin-bottom: 3pt; }
+thead tr { border-top: 1.2px solid #000; border-bottom: 0.6px solid #000; }
+tbody tr:last-child { border-bottom: 1.2px solid #000; }
+th, td { padding: 2pt 7pt; }
+th { font-weight: bold; }
+tr { page-break-inside: avoid; }
+code { font-size: 9pt; }
+h2, h3 { page-break-after: avoid; }
+h2#references ~ p { font-size: 8.8pt; margin: 1.5pt 0; text-align: left; }
+header p { text-align: center !important; }
+table { width: auto !important; }
+col { width: auto !important; }
+td, th { white-space: nowrap; }
+blockquote { margin: 4pt 22pt; }
+p:has(+ ul), p:has(+ ol) { break-after: avoid; }
+h2#references ~ p { text-align: left; padding-left: 14pt; text-indent: -14pt; margin: 3pt 0; }
+h2#references ~ p { font-size: 8.8pt; margin: 2pt 0; }
+/* journal-style figures: image centered; caption below, centered if one line, otherwise as wide as the text */
+figure { margin: 8pt 0; text-align: center; page-break-inside: avoid; }
+figure img { display: block; margin: 0 auto; }
+figcaption { display: table; max-width: 100%; margin: 4pt auto 0; font-size: 9pt; text-align: justify; }
+/* journal-style tables: caption above and centered, first column left, other columns centered */
+caption { caption-side: top; text-align: center; font-size: 9pt; margin-bottom: 3pt; }
+th, td { text-align: center; }
+th:first-child, td:first-child { text-align: left; }

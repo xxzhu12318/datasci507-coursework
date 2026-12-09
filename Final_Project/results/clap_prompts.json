@@ -1,0 +1,29 @@
+{
+ "n_species_official": 31,
+ "name": {
+  "official_test_acc": 0.0471976401179941,
+  "official_test_f1": 0.0351172070740979,
+  "clean_pool_acc": 0.044331855604813175,
+  "clean_pool_f1": 0.031027901132866804,
+  "group_acc_official": 0.45132743362831856,
+  "example_prompt": "the sound of a Humpback Whale"
+ },
+ "group": {
+  "official_test_acc": 0.032448377581120944,
+  "official_test_f1": 0.03108919713895745,
+  "clean_pool_acc": 0.0253324889170361,
+  "clean_pool_f1": 0.0252711290815985,
+  "group_acc_official": 0.39233038348082594,
+  "example_prompt": "the sound of a Humpback Whale, a whale"
+ },
+ "describe": {
+  "official_test_acc": 0.0855457227138643,
+  "official_test_f1": 0.0590475837928558,
+  "clean_pool_acc": 0.11906269791006967,
+  "clean_pool_f1": 0.09910154212959191,
+  "group_acc_official": 0.45722713864306785,
+  "example_prompt": "Humpback Whale: long melodic song with moans, groans and whoops of a large whale"
+ },
+ "chance_acc_31": 0.03225806451612903,
+ "group_majority_official": 0.45427728613569324
+}

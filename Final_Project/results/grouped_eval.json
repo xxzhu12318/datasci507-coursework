@@ -1,0 +1,43 @@
+{
+  "n_clips": 1579,
+  "n_classes": 29,
+  "n_groups": 146,
+  "classes_dropped_single_group": [
+    "Leopard_Seal",
+    "Melon_Headed_Whale"
+  ],
+  "results": {
+    "metadata (sr+dur)": {
+      "random_acc": 0.5522463331324092,
+      "random_acc_sd": 0.026244978930651072,
+      "random_f1": 0.5810110322393772,
+      "grouped_acc": 0.3023438873472689,
+      "grouped_acc_sd": 0.07887005654152852,
+      "grouped_f1": 0.23385911476207952
+    },
+    "MFCC": {
+      "random_acc": 0.7384368093228854,
+      "random_acc_sd": 0.02120741912041657,
+      "random_f1": 0.7460353608118855,
+      "grouped_acc": 0.3299574971590774,
+      "grouped_acc_sd": 0.0644597738746796,
+      "grouped_f1": 0.25610110852490003
+    },
+    "AST": {
+      "random_acc": 0.9081494876431584,
+      "random_acc_sd": 0.01665461884712937,
+      "random_f1": 0.9092497468502565,
+      "grouped_acc": 0.4833454082404682,
+      "grouped_acc_sd": 0.04064752379379239,
+      "grouped_f1": 0.36735329714705156
+    },
+    "CLAP": {
+      "random_acc": 0.8916978099256581,
+      "random_acc_sd": 0.004792776695989415,
+      "random_f1": 0.8852779058398221,
+      "grouped_acc": 0.47531715498916577,
+      "grouped_acc_sd": 0.05150179056870139,
+      "grouped_f1": 0.3641815730626419
+    }
+  }
+}

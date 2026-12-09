@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 566" width="1600" height="566" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d3f63"/></marker></defs>
+<rect width="1600" height="566" fill="#ffffff"/>
+<text x="800.0" y="52" text-anchor="middle" font-size="32" font-weight="700" fill="#1b2733">Shortcut-Aware Marine-Mammal Sound Classification</text>
+<rect x="22" y="82" width="236" height="304" rx="12" fill="#f2f6f9"/>
+<rect x="30" y="92" width="220" height="64" rx="8" fill="#1d3f63"/>
+<text x="140.0" y="132.0" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Data</text>
+<rect x="34" y="176" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="140.0" y="209.0" text-anchor="middle" font-size="17" fill="#1b2733">Watkins Sound Database</text>
+<rect x="34" y="246" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="140.0" y="279.0" text-anchor="middle" font-size="17" fill="#1b2733">Hugging Face (BEANS)</text>
+<rect x="34" y="316" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="140.0" y="349.0" text-anchor="middle" font-size="17" fill="#1b2733">31 Species · 1,695 Clips</text>
+<line x1="253" y1="124.0" x2="290" y2="124.0" stroke="#1d3f63" stroke-width="3" marker-end="url(#a)"/>
+<line x1="140.0" y1="386" x2="140.0" y2="412" stroke="#9fb6cc" stroke-width="2"/>
+<rect x="286" y="82" width="236" height="304" rx="12" fill="#f2f6f9"/>
+<rect x="294" y="92" width="220" height="64" rx="8" fill="#1d3f63"/>
+<text x="404.0" y="132.0" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Data Audit</text>
+<rect x="298" y="176" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="404.0" y="209.0" text-anchor="middle" font-size="17" fill="#1b2733">Exploratory Analysis</text>
+<rect x="298" y="246" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="404.0" y="279.0" text-anchor="middle" font-size="17" fill="#1b2733">Quality Check</text>
+<rect x="298" y="316" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="404.0" y="349.0" text-anchor="middle" font-size="17" fill="#1b2733">Leakage Detection</text>
+<line x1="517" y1="124.0" x2="554" y2="124.0" stroke="#1d3f63" stroke-width="3" marker-end="url(#a)"/>
+<line x1="404.0" y1="386" x2="404.0" y2="412" stroke="#9fb6cc" stroke-width="2"/>
+<rect x="550" y="82" width="236" height="304" rx="12" fill="#f2f6f9"/>
+<rect x="558" y="92" width="220" height="64" rx="8" fill="#1d3f63"/>
+<text x="668.0" y="132.0" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Preprocessing</text>
+<rect x="562" y="176" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="668.0" y="209.0" text-anchor="middle" font-size="17" fill="#1b2733">Original Clips</text>
+<rect x="562" y="246" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="668.0" y="279.0" text-anchor="middle" font-size="17" fill="#1b2733">Fixed-Length Windows</text>
+<rect x="562" y="316" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="668.0" y="349.0" text-anchor="middle" font-size="17" fill="#1b2733">Band Matching</text>
+<line x1="781" y1="124.0" x2="818" y2="124.0" stroke="#1d3f63" stroke-width="3" marker-end="url(#a)"/>
+<line x1="668.0" y1="386" x2="668.0" y2="412" stroke="#9fb6cc" stroke-width="2"/>
+<rect x="814" y="82" width="236" height="304" rx="12" fill="#f2f6f9"/>
+<rect x="822" y="92" width="220" height="64" rx="8" fill="#1d3f63"/>
+<text x="932.0" y="132.0" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Feature Extraction</text>
+<rect x="826" y="176" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="932.0" y="209.0" text-anchor="middle" font-size="17" fill="#1b2733">MFCC</text>
+<rect x="826" y="246" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="932.0" y="279.0" text-anchor="middle" font-size="17" fill="#1b2733">AST Embedding</text>
+<rect x="826" y="316" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="932.0" y="349.0" text-anchor="middle" font-size="17" fill="#1b2733">CLAP Embedding</text>
+<line x1="1045" y1="124.0" x2="1082" y2="124.0" stroke="#1d3f63" stroke-width="3" marker-end="url(#a)"/>
+<line x1="932.0" y1="386" x2="932.0" y2="412" stroke="#9fb6cc" stroke-width="2"/>
+<rect x="1078" y="82" width="236" height="304" rx="12" fill="#f2f6f9"/>
+<rect x="1086" y="92" width="220" height="64" rx="8" fill="#1d3f63"/>
+<text x="1196.0" y="132.0" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Classification</text>
+<rect x="1090" y="176" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="1196.0" y="209.0" text-anchor="middle" font-size="17" fill="#1b2733">Linear Probe</text>
+<rect x="1090" y="246" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="1196.0" y="279.0" text-anchor="middle" font-size="17" fill="#1b2733">CLAP Zero-Shot</text>
+<rect x="1090" y="316" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1196.0" y="349.0" text-anchor="middle" font-size="17" fill="#1b2733">AST Fine-Tuning</text>
+<line x1="1309" y1="124.0" x2="1346" y2="124.0" stroke="#1d3f63" stroke-width="3" marker-end="url(#a)"/>
+<line x1="1196.0" y1="386" x2="1196.0" y2="412" stroke="#9fb6cc" stroke-width="2"/>
+<rect x="1342" y="82" width="236" height="304" rx="12" fill="#f2f6f9"/>
+<rect x="1350" y="92" width="220" height="64" rx="8" fill="#1d3f63"/>
+<text x="1460.0" y="132.0" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Evaluation</text>
+<rect x="1354" y="176" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="1460.0" y="209.0" text-anchor="middle" font-size="17" fill="#1b2733">Official Split</text>
+<rect x="1354" y="246" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="1460.0" y="279.0" text-anchor="middle" font-size="17" fill="#1b2733">Tape-Grouped CV</text>
+<rect x="1354" y="316" width="212" height="54" rx="7" fill="#ffffff" stroke="#9fb6cc" stroke-width="1.6"/>
+<text x="1460.0" y="349.0" text-anchor="middle" font-size="17" fill="#1b2733">Shortcut Diagnostics</text>
+<line x1="1460.0" y1="386" x2="1460.0" y2="412" stroke="#9fb6cc" stroke-width="2"/>
+<line x1="140.0" y1="412" x2="1460.0" y2="412" stroke="#9fb6cc" stroke-width="2"/>
+<line x1="800.0" y1="412" x2="800.0" y2="442" stroke="#1d3f63" stroke-width="3" marker-end="url(#a)"/>
+<rect x="150" y="446" width="1300" height="62" rx="10" fill="#ffffff" stroke="#c26a12" stroke-width="2.5"/>
+<text x="800.0" y="485" text-anchor="middle" font-size="22" font-weight="700" fill="#1b2733">Leakage-Free Benchmark  ·  Reproducible Code  ·  Report &amp; Demo</text>
+<rect x="1338" y="536" width="34" height="18" rx="4" fill="#fff" stroke="#9fb6cc" stroke-width="1.6" stroke-dasharray="7 5"/><text x="1380" y="550" font-size="15" fill="#4f6476">Planned (final project)</text>
+</svg>

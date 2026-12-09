@@ -1,0 +1,94 @@
+W1208 15:56:06.139000 86974 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[transformers] You passed `num_labels=29` which is incompatible to the `id2label` map of length `527`.
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 8313.91it/s]
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+------------------------+----------+------------------------------------------------------------------------------------------
+classifier.dense.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527, 768]) vs model:torch.Size([29, 768])
+classifier.dense.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527]) vs model:torch.Size([29])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[ast fold 0] ep  1 train 2.474  val loss 2.668 acc 0.246 f1 0.191  (479s)
+[ast fold 0] ep  2 train 1.348  val loss 2.731 acc 0.337 f1 0.218  (488s)
+[ast fold 0] ep  3 train 1.070  val loss 3.055 acc 0.349 f1 0.268  (489s)
+[ast fold 0] ep  4 train 1.008  val loss 2.942 acc 0.377 f1 0.305  (491s)
+[ast fold 0] ep  5 train 0.912  val loss 3.151 acc 0.282 f1 0.247  (478s)
+[ast fold 0] ep  6 train 0.853  val loss 3.106 acc 0.294 f1 0.262  (470s)
+[ast fold 0] ep  7 train 0.798  val loss 3.047 acc 0.329 f1 0.284  (487s)
+[ast fold 0] TEST acc 0.466 f1 0.361 (best epoch 4)
+[transformers] You passed `num_labels=29` which is incompatible to the `id2label` map of length `527`.
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 8068.72it/s]
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+------------------------+----------+------------------------------------------------------------------------------------------
+classifier.dense.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527, 768]) vs model:torch.Size([29, 768])
+classifier.dense.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527]) vs model:torch.Size([29])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[ast fold 1] ep  1 train 2.269  val loss 3.268 acc 0.091 f1 0.107  (485s)
+[ast fold 1] ep  2 train 1.328  val loss 2.770 acc 0.237 f1 0.185  (483s)
+[ast fold 1] ep  3 train 1.095  val loss 3.041 acc 0.229 f1 0.170  (494s)
+[ast fold 1] ep  4 train 0.981  val loss 2.838 acc 0.154 f1 0.169  (489s)
+[ast fold 1] ep  5 train 0.830  val loss 2.808 acc 0.202 f1 0.183  (433s)
+[ast fold 1] TEST acc 0.381 f1 0.348 (best epoch 2)
+[transformers] You passed `num_labels=29` which is incompatible to the `id2label` map of length `527`.
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 3925.04it/s]
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+------------------------+----------+------------------------------------------------------------------------------------------
+classifier.dense.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527, 768]) vs model:torch.Size([29, 768])
+classifier.dense.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527]) vs model:torch.Size([29])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[ast fold 2] ep  1 train 2.327  val loss 3.086 acc 0.222 f1 0.175  (5137s)
+[ast fold 2] ep  2 train 1.302  val loss 2.837 acc 0.194 f1 0.191  (261s)
+[ast fold 2] ep  3 train 1.107  val loss 3.275 acc 0.210 f1 0.221  (263s)
+[ast fold 2] ep  4 train 0.974  val loss 3.073 acc 0.242 f1 0.260  (264s)
+[ast fold 2] ep  5 train 0.910  val loss 2.736 acc 0.266 f1 0.283  (262s)
+[ast fold 2] ep  6 train 0.856  val loss 3.353 acc 0.238 f1 0.266  (248s)
+[ast fold 2] ep  7 train 0.839  val loss 3.186 acc 0.179 f1 0.202  (249s)
+[ast fold 2] ep  8 train 0.794  val loss 3.026 acc 0.262 f1 0.275  (258s)
+[ast fold 2] TEST acc 0.372 f1 0.318 (best epoch 5)
+[transformers] You passed `num_labels=29` which is incompatible to the `id2label` map of length `527`.
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 13270.42it/s]
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+------------------------+----------+------------------------------------------------------------------------------------------
+classifier.dense.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527, 768]) vs model:torch.Size([29, 768])
+classifier.dense.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527]) vs model:torch.Size([29])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[ast fold 3] ep  1 train 2.402  val loss 2.798 acc 0.272 f1 0.164  (239s)
+[ast fold 3] ep  2 train 1.322  val loss 2.558 acc 0.332 f1 0.174  (225s)
+[ast fold 3] ep  3 train 1.109  val loss 2.421 acc 0.360 f1 0.179  (273s)
+[ast fold 3] ep  4 train 1.008  val loss 2.797 acc 0.332 f1 0.180  (264s)
+[ast fold 3] ep  5 train 0.929  val loss 3.147 acc 0.272 f1 0.150  (264s)
+[ast fold 3] ep  6 train 0.900  val loss 2.912 acc 0.340 f1 0.189  (281s)
+[ast fold 3] ep  7 train 0.854  val loss 2.408 acc 0.368 f1 0.231  (262s)
+[ast fold 3] ep  8 train 0.820  val loss 2.444 acc 0.364 f1 0.209  (262s)
+[ast fold 3] ep  9 train 0.819  val loss 2.401 acc 0.376 f1 0.199  (268s)
+[ast fold 3] ep 10 train 0.757  val loss 2.416 acc 0.388 f1 0.208  (276s)
+[ast fold 3] TEST acc 0.344 f1 0.249 (best epoch 7)
+[transformers] You passed `num_labels=29` which is incompatible to the `id2label` map of length `527`.
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 7747.44it/s]
+[transformers] [1mASTForAudioClassification LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                     | Status   |                                                                                          
+------------------------+----------+------------------------------------------------------------------------------------------
+classifier.dense.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527, 768]) vs model:torch.Size([29, 768])
+classifier.dense.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([527]) vs model:torch.Size([29])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[ast fold 4] ep  1 train 2.480  val loss 2.927 acc 0.250 f1 0.228  (272s)
+[ast fold 4] ep  2 train 1.416  val loss 2.805 acc 0.306 f1 0.261  (272s)
+[ast fold 4] ep  3 train 1.161  val loss 2.288 acc 0.385 f1 0.292  (271s)
+[ast fold 4] ep  4 train 1.023  val loss 2.168 acc 0.437 f1 0.320  (265s)
+[ast fold 4] ep  5 train 0.948  val loss 2.512 acc 0.397 f1 0.335  (258s)
+[ast fold 4] ep  6 train 0.886  val loss 2.460 acc 0.345 f1 0.279  (232s)
+[ast fold 4] ep  7 train 0.869  val loss 2.307 acc 0.421 f1 0.326  (221s)
+[ast fold 4] ep  8 train 0.802  val loss 2.391 acc 0.393 f1 0.323  (229s)
+[ast fold 4] TEST acc 0.580 f1 0.487 (best epoch 5)

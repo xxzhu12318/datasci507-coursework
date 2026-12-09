@@ -1,0 +1,41 @@
+{
+  "results_test": {
+    "majority": {
+      "acc": 0.0649,
+      "macro_f1": 0.0039
+    },
+    "metadata_tree (sr+duration only)": {
+      "acc": 0.5398,
+      "macro_f1": 0.5464
+    },
+    "mfcc_logreg": {
+      "acc": 0.7109,
+      "macro_f1": 0.7238,
+      "C": 1
+    },
+    "ast_linear_probe": {
+      "acc": 0.8673,
+      "macro_f1": 0.8766,
+      "C": 0.1
+    },
+    "clap_zero_shot": {
+      "acc": 0.0472,
+      "macro_f1": 0.0351
+    },
+    "clap_linear_probe": {
+      "acc": 0.8407,
+      "macro_f1": 0.8422,
+      "C": 0.1
+    }
+  },
+  "timing": {
+    "load+resample_16k_s": 5.0,
+    "mfcc_s": 4.7,
+    "ast_embed+probe_s": 127.3,
+    "clap_s": 85.0
+  },
+  "device": "mps",
+  "max_seconds": 10.0,
+  "n_test": 339,
+  "n_classes": 31
+}

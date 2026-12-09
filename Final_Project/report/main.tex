@@ -94,12 +94,12 @@ Table~\ref{tab:official} reproduces the BEANS baseline: MFCC $+$ SVM reaches 0.8
 Model & Accuracy & Macro-F1 \\
 \midrule
 Majority class & 0.065 & 0.004 \\
-Metadata tree (sampling rate, length) & 0.540 & 0.546 \\
+Metadata tree (rate, length) & 0.540 & 0.546 \\
 MFCC 16\,kHz $+$ SVM & 0.764 & 0.769 \\
-MFCC 44.1\,kHz (BEANS recipe) $+$ SVM & 0.867 & 0.870 \\
+MFCC 44.1\,kHz (BEANS) $+$ SVM & 0.867 & 0.870 \\
 CLAP zero-shot & 0.047 & 0.035 \\
-CLAP frozen $+$ logistic regression & 0.841 & 0.842 \\
-AST frozen $+$ logistic regression & 0.867 & 0.877 \\
+CLAP frozen $+$ log.\ reg. & 0.841 & 0.842 \\
+AST frozen $+$ log.\ reg. & 0.867 & 0.877 \\
 AST frozen $+$ SVM & \textbf{0.888} & \textbf{0.897} \\
 \bottomrule
 \end{tabular}
@@ -119,10 +119,11 @@ In the official split, 91 of the 101 test tapes also occur in the training split
 Table~\ref{tab:main} and Fig.~\ref{fig:main} compare all models on the shared tape-grouped folds. The CNN trained from scratch is the weakest audio model ($0.261\pm0.111$), below MFCC $+$ SVM in every fold and below even the metadata tree. Its training loss keeps falling while its validation loss stays flat near 3.5 (Fig.~\ref{fig:curves}), so with about 1,000 training clips it learns the training tapes rather than the species. Fine-tuning AST does not help either: it reaches $0.429\pm0.096$, 0.035 below the frozen AST on average and better in only 2 of 5 folds, and its validation loss stops improving after 2--7 epochs. Training only the last two layers gives the same mean ($0.427\pm0.089$, better than the frozen AST in 2 of 5 folds), so the problem is not the number of trainable parameters alone. With this little data, end-to-end training adapts the network to the recording conditions of the training tapes, whereas an SVM on frozen features has far fewer parameters with which to do so. Among the frozen models, AST is the best and the most stable ($0.464\pm0.043$), ahead of MFCC $+$ SVM by 0.05 on average and in 4 of 5 folds. The metadata tree still reaches 0.29, far above the chance level of 0.07, so sampling rate and clip length remain informative even across tapes.
 
 \begin{table}[t]
-\caption{Tape-grouped 5-fold comparison (1,579 clips, 29 species, 146 tapes). Mean $\pm$ s.d.\ over folds; $\Delta$ = paired difference in accuracy against MFCC $+$ SVM (folds better).}
+\caption{Tape-grouped 5-fold comparison (1,579 clips, 29 species, 146 tapes). Mean $\pm$ s.d.\ over folds; $\Delta$ = paired difference in accuracy against MFCC $+$ SVM (folds better). Fine-tuned AST: last 2 of 12 layers or all layers trained.}
 \label{tab:main}
 \centering
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{2.5pt}
+\footnotesize
 \begin{tabular}{lccc}
 \toprule
 Model & Accuracy & Macro-F1 & $\Delta$ acc. \\
@@ -132,8 +133,8 @@ MFCC $+$ SVM & $0.413\pm0.103$ & $0.323\pm0.055$ & -- \\
 CNN (scratch) & $0.261\pm0.111$ & $0.212\pm0.074$ & $-0.152$ (0/5) \\
 CLAP frozen $+$ SVM & $0.447\pm0.067$ & $0.357\pm0.047$ & $+0.034$ (4/5) \\
 AST frozen $+$ SVM & $0.464\pm0.043$ & $0.360\pm0.034$ & $+0.051$ (4/5) \\
-AST fine-tuned, last 2 layers & $0.427\pm0.089$ & $0.342\pm0.048$ & $+0.014$ (4/5) \\
-AST fine-tuned, all layers & $0.429\pm0.096$ & $0.353\pm0.087$ & $+0.015$ (3/5) \\
+AST fine-tuned, last 2 & $0.427\pm0.089$ & $0.342\pm0.048$ & $+0.014$ (4/5) \\
+AST fine-tuned, all & $0.429\pm0.096$ & $0.353\pm0.087$ & $+0.015$ (3/5) \\
 \bottomrule
 \end{tabular}
 \end{table}

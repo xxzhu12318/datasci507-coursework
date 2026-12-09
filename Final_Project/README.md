@@ -36,6 +36,7 @@ python src/train_nn.py --model ast   # fine-tuned AST, 5 folds  -> results/nn/as
 python src/train_nn.py --model ast_top  # AST, only the last 2 layers + head trained -> results/nn/ast_top_fold*
 python src/clap_prompts.py    # CLAP zero-shot: species names vs LLM-written call descriptions -> results/clap_prompts.json
 python src/summarize.py       # table, error analysis, figures -> results/final_table.csv, error_analysis.json, figures/fig5-8
+tectonic -X compile report/main.tex   # report PDF (conda install -c conda-forge tectonic) -> report/main.pdf
 python proposal/render_pdf.py # proposal.md -> proposal.pdf (pandoc + Chrome)
 python src/make_workflow.py # one-slide workflow diagram -> figures/workflow.svg
 ```

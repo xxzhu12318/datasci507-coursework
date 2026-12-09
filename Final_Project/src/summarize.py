@@ -89,23 +89,21 @@ ax.set_ylim(0, 1); ax.legend(fontsize=6, frameon=False); ax.spines[["top", "righ
 fig.tight_layout(); fig.savefig(FIG / "fig8_tapes.png", dpi=200)
 
 # fig 5: accuracy and macro-F1 per model (mean ± s.d. over folds, dots = folds)
-fig, ax = plt.subplots(figsize=(7, 3.2))
+fig, ax = plt.subplots(figsize=(5, 3))
 x, w = np.arange(len(models)), 0.38
 for j, (key, col, lab) in enumerate([(0, "#3b6ea8", "accuracy"), (1, "#d9822b", "macro-F1")]):
     mu = [per_fold[m][key].mean() for m in models]; sd = [per_fold[m][key].std(ddof=1) for m in models]
     ax.bar(x + (j - .5) * w, mu, w, yerr=sd, capsize=3, color=col, label=lab)
     for xi, m in zip(x + (j - .5) * w, models):
         ax.plot([xi] * K, per_fold[m][key], "k.", ms=3, alpha=.6)
-    for xi, v in zip(x + (j - .5) * w, mu):
-        ax.text(xi, v + .1, f"{v:.2f}", ha="center", fontsize=7)
-ax.set_xticks(x, [NAMES[m].replace(" + ", "\n+ ").replace(" (", "\n(").replace(" fine", "\nfine").replace(" frozen", "\nfrozen") for m in models], fontsize=7)
-ax.set_ylim(0, 1); ax.set_ylabel("tape-grouped 5-fold score"); ax.legend(fontsize=8, frameon=False)
+ax.set_xticks(x, [NAMES[m].replace(" + ", "\n+ ").replace(" (", "\n(").replace(" fine", "\nfine").replace(" frozen", "\nfrozen").replace(" layers)", ")") for m in models], fontsize=7)
+ax.set_ylim(0, 0.8); ax.set_ylabel("tape-grouped 5-fold score"); ax.legend(fontsize=8, frameon=False, ncol=2, loc="upper left")
 ax.spines[["top", "right"]].set_visible(False); fig.tight_layout(); fig.savefig(FIG / "fig5_tape_folds.png", dpi=200)
 
 # fig 6: learning curves
 nn_models = [m for m in ("cnn", "ast") if m in P]
 if nn_models:
-    fig, axs = plt.subplots(1, len(nn_models), figsize=(3.6 * len(nn_models), 2.8), squeeze=False)
+    fig, axs = plt.subplots(1, len(nn_models), figsize=(2.6 * len(nn_models), 2.4), squeeze=False)
     for ax, m in zip(axs[0], nn_models):
         for k in range(K):
             h = json.loads((RES / "nn" / f"{m}_fold{k}.json").read_text())

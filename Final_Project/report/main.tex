@@ -76,7 +76,7 @@ Both neural models use SpecAugment-style masking \cite{park2019} (two time masks
 
 \textbf{Main comparison.} All five models are compared on one shared set of 5 tape-grouped outer folds. Inside each outer training set, one tape-grouped inner fold is held out for validation (chosen so that every species remains in training). It is used to choose the SVM $C\in\{0.1,1,10,100\}$ and for early stopping. Every model is trained on the same training tapes, and the outer test tapes are used once. I report accuracy and macro-F1 as mean $\pm$ s.d.\ over folds, and paired per-fold differences against MFCC $+$ SVM.
 
-\textbf{Shortcut controls.} I repeat the frozen-feature experiments with exactly one 1-s window per clip (short clips padded with a phase-randomized copy of themselves), so the input length no longer reveals clip length. I measure how much clip length and sampling rate can still be predicted from each feature set (ridge regression $R^2$, tape-grouped).
+\textbf{Shortcut controls.} I repeat the frozen-feature experiments with exactly one 1-s window per clip (short clips padded with a phase-randomized copy of themselves), so the input length no longer reveals clip length. I also repeat them on the clips recorded at 16~kHz or more (1,248 clips, 22 species with at least 10 such clips), so that the 0--8~kHz input seen by AST and the 16~kHz MFCC comes from a full band for every clip. I measure how much clip length and sampling rate can still be predicted from each feature set (ridge regression $R^2$, tape-grouped).
 
 \textbf{Implementation.} Python 3.11, PyTorch 2.15 (Apple MPS backend), Hugging Face \texttt{transformers} \cite{wolf2020} and \texttt{datasets}, scikit-learn, librosa. All seeds are fixed. Everything ran on a MacBook Pro (Apple M1 Max, 64\,GB). The code is in the GitHub repository listed with this report.
 
@@ -163,7 +163,7 @@ AST fine-tuned & $0.429\pm0.096$ & $0.353\pm0.087$ & $+0.015$ (3/5) \\
 \label{fig:tapes}
 \end{figure}
 
-The shortcut controls show that the pretrained embeddings strongly encode side information. From the original frozen AST embedding, log clip length can be predicted with $R^2=0.89$ and log sampling rate with $R^2=0.83$ (MFCC: 0.29 and 0.63). With a fixed 1-s window, the clip-length $R^2$ of AST drops to 0.37, but its accuracy barely changes (official split 0.867 to 0.841; tape-grouped 0.48 to 0.46). Clip length is therefore encoded, but it explains little of the AST accuracy. The main source of the optimistic numbers is tape identity.
+The shortcut controls show that the pretrained embeddings strongly encode side information. From the original frozen AST embedding, log clip length can be predicted with $R^2=0.89$ and log sampling rate with $R^2=0.83$ (MFCC: 0.29 and 0.63). With a fixed 1-s window, the clip-length $R^2$ of AST drops to 0.37, but its accuracy barely changes (official split 0.867 to 0.841; tape-grouped 0.48 to 0.46). Clip length is therefore encoded, but it explains little of the AST accuracy. On the subset recorded at 16~kHz or more, the sampling-rate $R^2$ falls to 0.45 for AST and to 0.00 for MFCC, and the ranking does not change: on tape-grouped folds AST reaches 0.46 and MFCC (16~kHz) 0.28. The main source of the optimistic numbers is tape identity.
 
 \begin{figure*}[t]
 \centering

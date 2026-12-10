@@ -7,6 +7,12 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{url}
+\usepackage{iftex}
+\ifXeTeX % Tectonic/XeLaTeX: use the Times clone that IEEEtran gets by default under pdfLaTeX
+  \usepackage{newtxmath}
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
 \graphicspath{{../figures/}}
 % numbers that come from results/final_table.csv (filled by hand after summarize.py)
 \newcommand{\tbd}[1]{\textcolor{red}{#1}}
@@ -23,7 +29,7 @@ realzxx@umich.edu}}
 \maketitle
 
 \begin{abstract}
-Pretrained audio transformers are often reported to beat hand-crafted features for animal sound classification. Most benchmarks, however, split clips at random, so clips cut from the same tape appear in both training and test sets. This project asks whether learned features still beat hand-crafted features when the test recordings come from tapes the model has never seen. I use the Watkins Marine Mammal Sound Database in its BEANS version (1,695 clips, 31 species) and compare five models: MFCC statistics with an SVM, a CNN trained from scratch, frozen AST and CLAP embeddings with an SVM, and a fine-tuned AST. On the official random split, the frozen AST with an SVM reaches 0.888 accuracy and MFCC with an SVM reaches 0.867, and a decision tree on sampling rate and clip length alone reaches 0.540. When all clips of a tape are kept in one fold, every model loses about half its accuracy: MFCC with an SVM falls from 0.93 to 0.43, and the frozen AST from 0.91 to 0.47 (5-fold cross-validation, 5 repeats). On these tape-grouped folds the fine-tuned AST reaches 0.43, whether all layers or only the last two are trained, and the CNN trained from scratch only 0.26. The pretrained models keep a small, consistent lead over MFCC (frozen AST $+$0.05, better in 4 of 5 folds), but the gap is much smaller than the drop caused by the random split.
+Pretrained audio transformers are often reported to beat hand-crafted features for animal sound classification. Most benchmarks, however, split clips at random, so clips cut from the same tape appear in both training and test sets. This project asks whether learned features still beat hand-crafted features when the test recordings come from tapes the model has never seen. I use the Watkins Marine Mammal Sound Database in its BEANS version (1,695 clips, 31 species) and compare five models: MFCC statistics with an SVM, a CNN trained from scratch, frozen AST and CLAP embeddings with an SVM, and a fine-tuned AST. On the official random split, the frozen AST with an SVM reaches 0.888 accuracy and MFCC with an SVM reaches 0.867, and a decision tree on sampling rate and clip length alone reaches 0.540. When all clips of a tape are kept in one fold, every model loses about half its accuracy: MFCC with an SVM falls from 0.93 to 0.43, and the frozen AST from 0.91 to 0.47 (5-fold cross-validation, 5 repeats). On these tape-grouped folds the fine-tuned AST reaches 0.43, whether all layers or only the last two are trained, and the CNN trained from scratch only 0.26. The frozen AST stays ahead of MFCC by 0.05 (better in 4 of 5 folds; tape-bootstrap 95\% CI $-0.004$ to $+0.111$), so on unseen tapes the two cannot be clearly separated, and the gap is about ten times smaller than the drop caused by the random split.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -49,7 +55,7 @@ The BEANS Watkins data are on Hugging Face as \texttt{DBD-research-group/beans\_
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig1_dataset.png}
+\includegraphics[width=0.8\textwidth]{fig1_dataset.png}
 \caption{BEANS Watkins data: (a) training clips per species, (b) clip length, (c) native sampling rate.}
 \label{fig:data}
 \end{figure*}
@@ -74,7 +80,7 @@ Both neural models use SpecAugment-style masking \cite{park2019} (two time masks
 
 \textbf{Random vs.\ tape-grouped folds.} To measure the effect of tape overlap, I compare stratified 5-fold cross-validation with random clips against StratifiedGroupKFold with the tape as the group (5 folds $\times$ 5 repeats, identical folds for all models).
 
-\textbf{Main comparison.} All five models are compared on one shared set of 5 tape-grouped outer folds. Inside each outer training set, one tape-grouped inner fold is held out for validation (chosen so that every species remains in training). It is used to choose the SVM $C\in\{0.1,1,10,100\}$ and for early stopping. Every model is trained on the same training tapes, and the outer test tapes are used once. I report accuracy and macro-F1 as mean $\pm$ s.d.\ over folds, and paired per-fold differences against MFCC $+$ SVM.
+\textbf{Main comparison.} All models are compared on one shared set of 5 tape-grouped outer folds. Inside each outer training set, one tape-grouped inner fold is held out for validation (chosen so that every species remains in training). It is used to choose the SVM $C\in\{0.1,1,10,100\}$ and for early stopping. Every model is trained on the same training tapes, and the outer test tapes are used once. I report accuracy and macro-F1 as mean $\pm$ s.d.\ over folds, and paired per-fold differences against MFCC $+$ SVM. Because clips of one tape are correlated, I attach a 95\% confidence interval to the main differences by resampling whole tapes (2,000 bootstrap draws of the out-of-fold predictions).
 
 \textbf{Shortcut controls.} I repeat the frozen-feature experiments with exactly one 1-s window per clip (short clips padded with a phase-randomized copy of themselves), so the input length no longer reveals clip length. I also repeat them on the clips recorded at 16~kHz or more (1,248 clips, 22 species with at least 10 such clips), so that the 0--8~kHz input seen by AST and the 16~kHz MFCC comes from a full band for every clip. I measure how much clip length and sampling rate can still be predicted from each feature set (ridge regression $R^2$, tape-grouped).
 
@@ -82,6 +88,16 @@ Both neural models use SpecAugment-style masking \cite{park2019} (two time masks
 
 %=====================================================================
 \section{Results}
+\subsection{Pipeline and setup}
+Fig.~\ref{fig:pipe} summarizes the pipeline. Each step is one script in the repository (data loading, cleaning and folds, feature extraction, training, evaluation), and every number below is read from the files these scripts write. A fresh environment built from the requirements file reproduces the splits and the frozen-model predictions exactly.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig0_pipeline.png}
+\caption{Data and model pipeline.}
+\label{fig:pipe}
+\end{figure}
+
 \subsection{Official random split}
 Table~\ref{tab:official} reproduces the BEANS baseline: MFCC $+$ SVM reaches 0.867, close to the published 0.870 \cite{hagiwara2023}. The frozen AST with an SVM is slightly better (0.888). MFCCs computed after downsampling to 16\,kHz reach only 0.764, so a 16\,kHz MFCC baseline would overstate the gain of the pretrained models. CLAP zero-shot is at chance level, so species names alone are not useful prompts. The metadata tree reaches 0.540 without hearing the sound.
 
@@ -110,13 +126,13 @@ In the official split, 91 of the 101 test tapes also occur in the training split
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{fig_cv_svm.png}
+\includegraphics[width=0.9\columnwidth]{fig_cv_svm.png}
 \caption{Accuracy with random and tape-grouped folds (mean $\pm$ s.d.\ over $5\times5$ folds). All models use an RBF-SVM except the metadata tree.}
 \label{fig:cv}
 \end{figure}
 
 \subsection{Main comparison on unseen tapes}
-Table~\ref{tab:main} and Fig.~\ref{fig:main} compare all models on the shared tape-grouped folds. The CNN trained from scratch is the weakest audio model ($0.261\pm0.111$), below MFCC $+$ SVM in every fold and below even the metadata tree. Its training loss keeps falling while its validation loss stays flat near 3.5 (Fig.~\ref{fig:curves}), so with about 1,000 training clips it learns the training tapes rather than the species. Fine-tuning AST does not help either: it reaches $0.429\pm0.096$, 0.035 below the frozen AST on average and better in only 2 of 5 folds, and its validation loss stops improving after 2--7 epochs. Training only the last two layers gives the same mean ($0.427\pm0.089$, better than the frozen AST in 2 of 5 folds), so the problem is not the number of trainable parameters alone. With this little data, end-to-end training adapts the network to the recording conditions of the training tapes, whereas an SVM on frozen features has far fewer parameters with which to do so. Among the frozen models, AST is the best and the most stable ($0.464\pm0.043$), ahead of MFCC $+$ SVM by 0.05 on average and in 4 of 5 folds. The metadata tree still reaches 0.29, far above the chance level of 0.07, so sampling rate and clip length remain informative even across tapes.
+Table~\ref{tab:main} and Fig.~\ref{fig:main} compare all models on the shared tape-grouped folds. The CNN trained from scratch is the weakest audio model ($0.261\pm0.111$), below MFCC $+$ SVM in every fold and below even the metadata tree. Its training loss keeps falling while its validation loss stays flat near 3.5 (Fig.~\ref{fig:curves}), so with about 1,000 training clips it learns the training tapes rather than the species. Fine-tuning AST does not help either: it reaches $0.429\pm0.096$, 0.035 below the frozen AST on average (CI $-0.087$ to $+0.014$) and better in only 2 of 5 folds, and its validation loss stops improving after 2--7 epochs. Training only the last two layers gives the same mean ($0.427\pm0.089$, better than the frozen AST in 2 of 5 folds), so the problem is not the number of trainable parameters alone. With this little data, end-to-end training adapts the network to the recording conditions of the training tapes, whereas an SVM on frozen features has far fewer parameters with which to do so. Among the frozen models, AST is the best and the most stable ($0.464\pm0.043$), ahead of MFCC $+$ SVM by 0.05 on average and in 4 of 5 folds. A bootstrap over the 146 tapes gives a 95\% CI of $-0.004$ to $+0.111$ for this difference (CLAP: $-0.017$ to $+0.084$), so the lead is likely but not established. Only the CNN is clearly different from MFCC ($-0.154$, CI $-0.232$ to $-0.079$). The metadata tree still reaches 0.29, far above the chance level of 0.07, so sampling rate and clip length remain informative even across tapes.
 
 \begin{table}[t]
 \caption{Tape-grouped 5-fold comparison (1,579 clips, 29 species, 146 tapes). Mean $\pm$ s.d.\ over folds; $\Delta$ = paired difference in accuracy against MFCC $+$ SVM (folds better). Fine-tuned AST: last 2 of 12 layers or all layers trained.}
@@ -169,14 +185,14 @@ The shortcut controls show that the pretrained embeddings strongly encode side i
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{fig7_confusion.png}
+\includegraphics[width=0.72\textwidth]{fig7_confusion.png}
 \caption{Row-normalized confusion matrices on the tape-grouped folds (out-of-fold predictions).}
 \label{fig:conf}
 \end{figure*}
 
 %=====================================================================
 \section{Conclusion}
-This project compared hand-crafted features, a CNN trained from scratch, frozen pretrained embeddings and a fine-tuned AST for 29 marine mammal species, with an evaluation that keeps recording tapes apart. Three results answer the project goal. First, the random BEANS split overstates performance on new recordings by about a factor of two for every model (MFCC $0.93\to0.43$, frozen AST $0.91\to0.47$). Second, on unseen tapes the pretrained AST keeps a small but consistent lead over MFCC $+$ SVM ($+0.05$, 4 of 5 folds), while on the random split the two are tied; training end to end does not help on this small dataset, as the CNN trained from scratch falls to 0.26 and the fine-tuned AST (0.43 with all layers or only the last two) stays below the frozen AST. Third, sampling rate and clip length alone give 0.54 on the official split and 0.29 on unseen tapes, so side information must be controlled when these models are compared.
+This project compared hand-crafted features, a CNN trained from scratch, frozen pretrained embeddings and a fine-tuned AST for 29 marine mammal species, with an evaluation that keeps recording tapes apart. Three results answer the project goal. First, the random BEANS split overstates performance on new recordings by about a factor of two for every model (MFCC $0.93\to0.43$, frozen AST $0.91\to0.47$). Second, on unseen tapes the frozen AST is ahead of MFCC $+$ SVM by 0.05 (4 of 5 folds, 95\% CI $-0.004$ to $+0.111$), a likely but not significant lead, while on the random split the two are tied; training end to end does not help on this small dataset, as the CNN trained from scratch falls to 0.26 and the fine-tuned AST (0.43 with all layers or only the last two) stays below the frozen AST. Third, sampling rate and clip length alone give 0.54 on the official split and 0.29 on unseen tapes, so side information must be controlled when these models are compared.
 
 \textbf{Limitations.} The tape identifier is only an approximation of the recording session, and 36 tapes contain more than one sampling rate. Many species occur on only two or three tapes, so the fold-to-fold variance is high (s.d.\ up to 0.10) and five folds give limited power. The fine-tuned AST variants and the CNN were run with one hyper-parameter setting each and one fold split, and I did not make occlusion maps of what the models attend to. I did not test transfer to distributed acoustic sensing data, which remains future work.
 

@@ -8,10 +8,9 @@
 \usepackage{booktabs}
 \usepackage{url}
 \usepackage{iftex}
-\ifXeTeX % Tectonic/XeLaTeX: use the Times clone that IEEEtran gets by default under pdfLaTeX
-  \usepackage{newtxmath}
+\ifXeTeX % Tectonic/XeLaTeX: the IEEE-required Times New Roman (IEEEtran's default Times under pdfLaTeX)
   \usepackage{fontspec}
-  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \setmainfont{Times New Roman}
 \fi
 \graphicspath{{../figures/}}
 \raggedbottom % avoid stretched gaps above subsection headings

@@ -14,6 +14,7 @@
   \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
 \fi
 \graphicspath{{../figures/}}
+\raggedbottom % avoid stretched gaps above subsection headings
 % numbers that come from results/final_table.csv (filled by hand after summarize.py)
 \newcommand{\tbd}[1]{\textcolor{red}{#1}}
 
@@ -29,7 +30,7 @@ realzxx@umich.edu}}
 \maketitle
 
 \begin{abstract}
-Pretrained audio transformers are increasingly used to classify animal sounds, but most benchmarks split clips at random, so clips from one recording tape appear in both training and test sets. I tested whether learned features still outperform hand-crafted features when every test tape is unseen. Using the BEANS version of the Watkins Marine Mammal Sound Database (1,695 clips, 31 species), I compared MFCC statistics with a support vector machine (SVM), a convolutional neural network (CNN) trained from scratch, frozen AST and CLAP embeddings with an SVM, and an AST fine-tuned either fully or in its last two layers. On the official random split the frozen AST reached 0.888 accuracy and MFCC 0.867, while a decision tree that sees only sampling rate and clip length reached 0.540. Keeping each tape within one cross-validation fold roughly halved the accuracy of every model (MFCC 0.93 to 0.43, frozen AST 0.91 to 0.47). On these tape-grouped folds the frozen AST remained the most accurate model (0.464), 0.05 ahead of MFCC, although the tape-level bootstrap interval for this difference ($-0.004$ to $+0.111$) includes zero. Neither fine-tuning (0.43) nor the CNN (0.26) improved on the frozen embeddings. The data split changes accuracy about ten times more than the choice of model.
+Pretrained audio transformers are increasingly used to classify animal sounds, but most benchmarks split clips at random, so clips from one recording tape appear in both training and test sets. I tested whether learned features still outperform hand-crafted features when every test tape is unseen. Using the BEANS version of the Watkins Marine Mammal Sound Database (1,695 clips, 31 species), I compared Mel-frequency cepstral coefficient (MFCC) statistics with a support vector machine (SVM), a convolutional neural network (CNN) trained from scratch, frozen embeddings of the Audio Spectrogram Transformer (AST) and of Contrastive Language-Audio Pretraining (CLAP) with an SVM, and an AST fine-tuned either fully or in its last two layers. On the official random split the frozen AST reached 0.888 accuracy and MFCC 0.867, while a decision tree that sees only sampling rate and clip length reached 0.540. Keeping each tape within one cross-validation fold roughly halved the accuracy of every model (MFCC 0.93 to 0.43, frozen AST 0.91 to 0.47). On these tape-grouped folds the frozen AST remained the most accurate model (0.464), 0.05 ahead of MFCC, although the tape-level bootstrap interval for this difference (\textminus0.004 to +0.111) includes zero. Neither fine-tuning (0.43) nor the CNN (0.26) improved on the frozen embeddings. The data split changes accuracy about ten times more than the choice of model.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -38,7 +39,7 @@ bioacoustics, passive acoustic monitoring, audio spectrogram transformer, data l
 
 %=====================================================================
 \section{Introduction}
-Passive acoustic monitoring (PAM) now produces far more recordings than experts can label, and automatic species identification has become a core part of the analysis \cite{stowell2022,allen2021}. Classical pipelines summarize each clip with hand-crafted features such as Mel-frequency cepstral coefficients (MFCCs) and pass them to a classifier such as a support vector machine (SVM). Most recent work instead learns the features, either with convolutional neural networks (CNNs) trained on spectrograms \cite{allen2021,bergler2019} or with large models pretrained on general audio, such as the Audio Spectrogram Transformer (AST) \cite{gong2021} and CLAP \cite{wu2023}, both distributed through the Hugging Face Hub.
+Passive acoustic monitoring (PAM) now produces far more recordings than experts can label, and automatic species identification has become a core part of the analysis \cite{stowell2022,allen2021}. Classical pipelines summarize each clip with hand-crafted features such as Mel-frequency cepstral coefficients (MFCCs) and pass them to a classifier such as a support vector machine (SVM). Most recent work instead learns the features, either with convolutional neural networks (CNNs) trained on spectrograms \cite{allen2021,bergler2019} or with large models pretrained on general audio, such as the Audio Spectrogram Transformer (AST) \cite{gong2021} and Contrastive Language-Audio Pretraining (CLAP) \cite{wu2023}, both distributed through the Hugging Face Hub.
 
 Benchmarks give a mixed picture of what learned features gain. On the Watkins task of the BEANS benchmark \cite{hagiwara2023}, an SVM on MFCC statistics (0.870) beat ResNets and the pretrained VGGish. Stronger pretrained models are now available: AST is a purely attention-based classifier pretrained on AudioSet \cite{gemmeke2017,gong2021}, and CLAP learns a joint audio--text space from 633,526 pairs, which allows zero-shot classification \cite{wu2023}. Bird-specific embeddings transfer well to other bioacoustic tasks \cite{ghani2023}. A recent review of bioacoustic foundation models found that Perch~2.0 \cite{vanmerrienboer2025} gave the best linear-probing result on BEANS, and that general-purpose models self-supervised on AudioSet beat many bird-specific models under attentive probing \cite{schwinger2025}. Perch~2.0 also transfers to marine mammal tasks with few labels \cite{burns2025}, and on the Watkins data, AST and CLAP embeddings encode phylogenetic distance among cetaceans, which MFCCs do not \cite{rincon2026}.
 
@@ -53,7 +54,7 @@ The Watkins Marine Mammal Sound Database \cite{sayigh2016} is used here in its B
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{fig1_dataset.png}
+\includegraphics[width=0.64\textwidth]{fig1_dataset.png}
 \caption{BEANS Watkins data: (a) training clips per species, (b) clip length, (c) native sampling rate.}
 \label{fig:data}
 \end{figure*}
@@ -68,7 +69,7 @@ The input is the waveform $x$ of one clip and the output is one of $C=29$ specie
 \item \textbf{Metadata tree:} a decision tree on log sampling rate and log clip length. It never sees the waveform and measures how far side information alone goes.
 \item \textbf{MFCC $+$ SVM:} the BEANS recipe \cite{hagiwara2023}: audio at 44.1\,kHz, 20 MFCCs (50\,ms window, 10\,ms hop), and their mean, s.d., minimum and maximum over time (80 dimensions), standardized and classified with an RBF-kernel SVM.
 \item \textbf{CNN (from scratch):} four blocks of two $3\times3$ convolutions with batch normalization and ReLU, each followed by $2\times2$ max pooling (32, 64, 128, 256 channels), then global average pooling, dropout 0.3 and a linear layer (about 1.2\,M parameters). It was trained with AdamW (learning rate $10^{-3}$, weight decay $10^{-2}$), batch size 32, for up to 60 epochs.
-\item \textbf{Frozen AST / CLAP $+$ SVM:} the pooled 768-d embedding of \texttt{MIT/ast-finetuned-audioset-10-10-0.4593} and the 512-d audio embedding of \texttt{laion/clap-htsat-unfused} (48\,kHz input), each with a standardized RBF-SVM.
+\item {\raggedright\textbf{Frozen AST / CLAP $+$ SVM:} the pooled 768-d embedding of the AST checkpoint \texttt{MIT/ast-finetuned-audioset-10-10-0.4593} and the 512-d audio embedding of \texttt{laion/clap-htsat-unfused} (48\,kHz input), each with a standardized RBF-SVM.\par}
 \item \textbf{Fine-tuned AST:} the same AST checkpoint with a new 29-way head, all layers trained with AdamW (learning rate $2\times10^{-5}$ for the backbone and $10^{-3}$ for the head, weight decay $10^{-2}$), dropout 0.1 and batch size 8, for up to 12 epochs. A second variant trains only the last 2 of the 12 transformer layers, the final layer norm and the head (14.2\,M parameters, backbone learning rate $10^{-4}$), with the frozen part in evaluation mode.
 \end{itemize}
 Both neural models used SpecAugment-style masking \cite{park2019} (two time masks of up to 96 frames and two frequency masks of up to 24 bins), label smoothing of 0.1, and early stopping on validation macro-F1 (patience 10 for the CNN and 3 for AST). I also tested CLAP zero-shot classification with three prompt sets: the species name (``the sound of a $\langle$species$\rangle$''), the name plus the animal group, and a one-line description of the typical call, written by an LLM assistant from general knowledge and not tuned on any data.
@@ -82,12 +83,12 @@ Both neural models used SpecAugment-style masking \cite{park2019} (two time mask
 
 \textbf{Shortcut controls.} The frozen-feature experiments were repeated with exactly one 1-s window per clip (short clips padded with a phase-randomized copy of themselves), so that input length no longer reveals clip length. They were also repeated on the clips recorded at 16~kHz or more (1,248 clips of the 22 species with at least 10 such clips), where the 0--8~kHz input of AST and of the 16~kHz MFCC covers a full band for every clip. For each feature set, a tape-grouped ridge regression measured how well clip length and sampling rate can be predicted from the features ($R^2$).
 
-\textbf{Implementation.} Python 3.11, PyTorch 2.15 (Apple MPS backend), Hugging Face \texttt{transformers} \cite{wolf2020} and \texttt{datasets}, scikit-learn and librosa, with fixed random seeds, on a MacBook Pro (Apple M1 Max, 64\,GB). The code is in the GitHub repository listed with this report.
+\textbf{Implementation.} All code is in Python 3.11, one script per stage (Fig.~\ref{fig:pipe}). The Hugging Face parquet files are decoded with pyarrow and soundfile into a pandas table of clips, whose \texttt{groupby} gives the tapes per species for the folds. librosa computes MFCCs and resampling. scikit-learn provides the SVMs (\texttt{make\_pipeline(StandardScaler(), SVC)}), the decision tree, \texttt{StratifiedGroupKFold} and the metrics. For the neural models, a PyTorch \texttt{Dataset} reads cached filterbanks and applies the masking, a \texttt{DataLoader} batches them, and the CNN is an \texttt{nn.Module}; AST and CLAP are loaded with Hugging Face \texttt{transformers} \cite{wolf2020}. NumPy and Matplotlib are used for the bootstrap and the figures. Seeds are fixed (0 for splits, the fold number for networks). Hardware: PyTorch 2.15 on an Apple M1 Max (MPS).
 
 %=====================================================================
 \section{Results}
 \subsection{Pipeline and setup}
-Fig.~\ref{fig:pipe} outlines the pipeline; each stage is one script in the repository, and a fresh environment reproduced the splits and frozen-model predictions exactly.
+Fig.~\ref{fig:pipe} outlines the pipeline. A fresh environment built from the requirements file reproduced the splits and frozen-model predictions exactly.
 
 \begin{figure}[t]
 \centering
@@ -97,7 +98,7 @@ Fig.~\ref{fig:pipe} outlines the pipeline; each stage is one script in the repos
 \end{figure}
 
 \subsection{Official random split}
-On the official split (Table~\ref{tab:official}), MFCC $+$ SVM reached 0.867, close to the 0.870 reported for BEANS \cite{hagiwara2023}, and the frozen AST with an SVM reached 0.888. Computing the MFCCs after downsampling to 16\,kHz lowered accuracy to 0.764. CLAP zero-shot classification with species names was at chance level (0.047), and the metadata tree reached 0.540 without access to the waveform.
+On the official split (Table~\ref{tab:official}), MFCC $+$ SVM reached 0.867, close to the 0.870 reported for BEANS \cite{hagiwara2023}, and the frozen AST with an SVM reached 0.888. Downsampling to 16\,kHz before computing MFCCs lowered accuracy to 0.764, and the metadata tree reached 0.540 without the waveform.
 
 \begin{table}[t]
 \caption{Official BEANS test split (339 clips, 31 species)}
@@ -124,13 +125,13 @@ In the official split, 91 of the 101 test tapes also occur in training. When tap
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\columnwidth]{fig_cv_svm.png}
+\includegraphics[width=0.72\columnwidth]{fig_cv_svm.png}
 \caption{Accuracy with random and tape-grouped folds (mean $\pm$ s.d.\ over $5\times5$ folds). All models use an RBF-SVM except the metadata tree.}
 \label{fig:cv}
 \end{figure}
 
 \subsection{Main comparison on unseen tapes}
-Table~\ref{tab:main} and Fig.~\ref{fig:main} summarize the shared tape-grouped folds. The frozen AST had the highest mean accuracy ($0.464\pm0.043$) and the smallest spread across folds. It exceeded MFCC $+$ SVM by 0.051 on average and in 4 of 5 folds, with a tape-bootstrap 95\% CI of $-0.004$ to $+0.111$ (CLAP: $-0.017$ to $+0.084$). Both fine-tuned variants scored slightly below the frozen AST: $0.429\pm0.096$ with all layers trained (difference $-0.035$, CI $-0.087$ to $+0.014$, better in 2 of 5 folds) and $0.427\pm0.089$ with only the last two layers trained (better in 2 of 5 folds). Their validation loss stopped improving after 2--7 epochs (Fig.~\ref{fig:curves}). The CNN reached $0.261\pm0.111$, below MFCC $+$ SVM in every fold ($-0.154$, CI $-0.232$ to $-0.079$) and below the metadata tree (0.294); its training loss fell steadily while its validation loss stayed near 3.5. The metadata tree stayed far above chance (0.07).
+Table~\ref{tab:main} and Fig.~\ref{fig:main} summarize the shared tape-grouped folds. The frozen AST had the highest mean accuracy ($0.464\pm0.043$) and the smallest spread across folds. It exceeded MFCC $+$ SVM by 0.051 on average and in 4 of 5 folds, with a tape-bootstrap 95\% CI of $-0.004$ to $+0.111$ (CLAP: $-0.017$ to $+0.084$). Both fine-tuned variants scored slightly below the frozen AST: $0.429\pm0.096$ with all layers trained (difference $-0.035$, CI $-0.087$ to $+0.014$, better in 2 of 5 folds) and $0.427\pm0.089$ with only the last two layers trained (better in 2 of 5 folds). Their validation loss stopped improving after 2--7 epochs (Fig.~\ref{fig:curves}). The CNN reached $0.261\pm0.111$, below MFCC $+$ SVM in every fold ($-0.154$, CI $-0.232$ to $-0.079$) and below the metadata tree (0.294); its training loss fell steadily while its validation loss stayed near 3.5, close to the 3.37 of a uniform guess over 29 classes, while its validation accuracy rose from 0.02--0.11 to 0.18--0.30.
 
 \begin{table}[t]
 \caption{Tape-grouped 5-fold comparison (1,579 clips, 29 species, 146 tapes). Mean $\pm$ s.d.\ over folds; $\Delta$ = paired difference in accuracy against MFCC $+$ SVM (folds better). Fine-tuned AST: last 2 of 12 layers or all layers trained.}
@@ -155,7 +156,7 @@ AST fine-tuned, all & $0.429\pm0.096$ & $0.353\pm0.087$ & $+0.015$ (3/5) \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.9\columnwidth]{fig5_tape_folds.png}
+\includegraphics[width=0.8\columnwidth]{fig5_tape_folds.png}
 \caption{Accuracy and macro-F1 on the shared tape-grouped folds (bars: mean $\pm$ s.d.; dots: single folds).}
 \label{fig:main}
 \end{figure}
@@ -170,11 +171,11 @@ AST fine-tuned, all & $0.429\pm0.096$ & $0.353\pm0.087$ & $+0.015$ (3/5) \\
 \subsection{Errors and shortcuts}
 Accuracy on an unseen tape increased with the number of training tapes of the same species (Fig.~\ref{fig:tapes}). It rose from 0.34 with one training tape to 0.63 with five or more for the frozen AST, from 0.21 to 0.58 for MFCC $+$ SVM, and from 0.11 to 0.48 for the CNN. Per-tape accuracy was close to all-or-nothing (frozen AST: 23\% of the 146 tapes with no correct clip, 44\% with at least 80\%), and AST and MFCC tended to fail on the same tapes (correlation 0.55). Misclassified clips were often assigned to a species recorded at a similar sampling rate (within a factor of 1.5), which was the case for 80\% of the metadata-tree errors, 69\% of the MFCC errors, 68\% of the CNN errors and 60\% of the frozen-AST errors, against 37\% expected by chance. In the confusion matrices (Fig.~\ref{fig:conf}), the errors of the frozen AST cluster among related species, for example Southern Right Whale predicted as Northern Right Whale, Bowhead Whale as Humpback or Northern Right Whale, and confusions among the small delphinids, whereas the MFCC errors are spread more widely.
 
-Zero-shot CLAP with the prompt ``the sound of a $\langle$species$\rangle$'' scored 0.047 on the official test split (chance 0.032), and adding the animal group (``\ldots, a whale'') gave 0.032. One-line call descriptions written by an LLM (e.g., ``long melodic song with moans, groans and whoops'' for the humpback whale) raised accuracy to 0.086 (0.119 on the cleaned pool), still far below the 0.84 of a linear probe on the same CLAP embeddings. Even the coarse group (dolphin, whale or seal) was predicted no better than by always choosing the majority group (0.46 vs.\ 0.45).
+Zero-shot CLAP scored 0.047 on the official test split with the prompt ``the sound of a $\langle$species$\rangle$'' (chance 0.032) and 0.032 with the animal group added. One-line call descriptions written by an LLM (e.g., ``long melodic song with moans, groans and whoops'' for the humpback whale) raised accuracy to 0.086 (0.119 on the cleaned pool), far below the 0.84 of a linear probe on the same embeddings.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.72\columnwidth]{fig8_tapes.png}
+\includegraphics[width=0.62\columnwidth]{fig8_tapes.png}
 \caption{Accuracy on unseen tapes as a function of the number of training tapes of the true species (tape-grouped folds, out-of-fold predictions).}
 \label{fig:tapes}
 \end{figure}
@@ -183,24 +184,26 @@ From the frozen AST embedding, log clip length could be predicted with $R^2=0.89
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.66\textwidth]{fig7_confusion.png}
-\caption{Row-normalized confusion matrices on the tape-grouped folds (out-of-fold predictions).}
+\includegraphics[width=0.62\textwidth]{fig7_confusion.png}
+\caption{Row-normalized confusion matrices on the tape-grouped folds (out-of-fold predictions). Predicted species are numbered as on the vertical axis.}
 \label{fig:conf}
 \end{figure*}
 
 %=====================================================================
 \section{Discussion}
-The largest effect in this study is a difference between evaluation protocols, not between models. Every model, including the one that never hears the audio, lost about half of its accuracy on unseen tapes, roughly ten times the gap between the best two feature sets. Because MFCCs and pretrained embeddings lost almost the same amount, the drop reflects how much a clip from a known tape reveals about its label, the optimistic bias that leakage produces \cite{kapoor2023}. The close ranking of MFCC and AST on the random BEANS split \cite{hagiwara2023} therefore says little about new recordings. Clip length and sampling rate are strongly encoded in the embeddings, yet removing them barely changed accuracy, so tape identity accounts for most of the inflated scores.
+The largest effect in this study is a difference between evaluation protocols, not between models. Every model, including the one that never hears the audio, lost about half of its accuracy on unseen tapes, roughly ten times the gap between the best two feature sets. Because MFCCs and pretrained embeddings lost almost the same amount, the drop reflects how much a clip from a known tape reveals about its label, the optimistic bias that leakage produces \cite{kapoor2023}. Clip length and sampling rate are strongly encoded in the embeddings, yet removing them barely changed accuracy, so tape identity accounts for most of the inflated scores.
 
-On unseen tapes the frozen AST stayed ahead of MFCCs, consistent with reports that general-purpose audio models transfer well to bioacoustic tasks \cite{schwinger2025}. The lead is small, however, and its interval includes zero, so with 146 tapes I cannot rule out that the two representations perform equally. AST errors depend less on sampling rate than MFCC errors (60\% vs.\ 69\%) and fall more often among related species, in line with the phylogenetic structure that AST embeddings carry for the Watkins data \cite{rincon2026}. The CLAP results place this information in the audio embedding rather than in its alignment with text.
+On unseen tapes the frozen AST stayed ahead of MFCCs, consistent with reports that general-purpose audio models transfer well to bioacoustic tasks \cite{schwinger2025}. The lead is small, however, and its interval includes zero, so with 146 tapes I cannot rule out that the two representations perform equally. AST errors depend less on sampling rate than MFCC errors (60\% vs.\ 69\%) and fall more often among related species, in line with the phylogenetic structure that AST embeddings carry for the Watkins data \cite{rincon2026}.
 
-Training more of the network did not help. The CNN overfit its training tapes, and both fine-tuned AST variants ended slightly below the frozen model, which matches the mosquito study in which fine-tuning did not help at unseen sites \cite{gong2026}. Training only the last two layers gave the same result, which suggests that the limit is the number of independent recordings rather than model capacity: with 91 to 97 training tapes per fold, fine-tuning adapts the network to those tapes. The strong dependence of accuracy on the number of training tapes per species supports this view, as does the finding that data conditions can matter more than the model \cite{jeanlabadye2026}.
+Training more of the network did not help. The CNN overfit its training tapes; its validation loss stayed near chance because cross-entropy is dominated by confidently wrong clips, not because it learned nothing, as its accuracy rose several-fold. Both fine-tuned AST variants ended slightly below the frozen model, which matches the mosquito study in which fine-tuning did not help at unseen sites \cite{gong2026}. Training only the last two layers gave the same result, which suggests that the limit is the number of independent recordings rather than model capacity: with 91 to 97 training tapes per fold, fine-tuning adapts the network to those tapes. This agrees with the finding that data conditions can matter more than the model \cite{jeanlabadye2026}.
 
-Several limitations qualify these conclusions. The tape identifier, derived from file names, only approximates a recording session, and 36 tapes contain more than one sampling rate. Many species are recorded on only two or three tapes, which makes the fold-to-fold variance high (s.d.\ up to 0.10) and limits the power of five folds. The neural models were run with one hyper-parameter setting and one fold split, and I did not make occlusion maps.
+The absolute accuracy of about 0.46 should be read against this limit. It is about seven times the majority-class rate (0.065), but the errors are concentrated: species with one training tape were identified 34\% of the time and those with five or more 63\%, and almost a quarter of the tapes had no correct clip. Higher accuracy would require more independent recordings per species more than a different model.
+
+Several limitations qualify these conclusions. The tape identifier, derived from file names, only approximates a recording session, and 36 tapes contain more than one sampling rate. Many species are recorded on only two or three tapes, which makes the fold-to-fold variance high (s.d.\ up to 0.10) and limits the power of five folds. I did not make occlusion maps.
 
 %=====================================================================
 \section{Conclusion}
-I asked whether learned features outperform hand-crafted features on marine mammal recordings from unseen tapes. The answer is a qualified yes. Frozen AST embeddings with an SVM were the most accurate model (0.464 against 0.413 for MFCC $+$ SVM), but the difference is small relative to its uncertainty, and neither fine-tuning (0.43) nor a CNN trained from scratch (0.26) improved on frozen features. The evaluation protocol mattered far more, since grouping by tape halved the accuracy of every model. For the distributed acoustic sensing (DAS) data that motivated this work, classifiers should be evaluated on held-out recordings, and recordings from more sites and sessions appear to matter more than the architecture. Testing these models on DAS data is the next step.
+I asked whether learned features outperform hand-crafted features on marine mammal recordings from unseen tapes. The answer is a qualified yes. Frozen AST embeddings with an SVM were the most accurate model (0.464 against 0.413 for MFCC $+$ SVM), but the difference is small relative to its uncertainty, and neither fine-tuning (0.43) nor a CNN trained from scratch (0.26) improved on frozen features. The evaluation protocol mattered far more, since grouping by tape halved the accuracy of every model. For the distributed acoustic sensing (DAS) data that motivated this work, classifiers should be evaluated on held-out recordings, and recordings from more sites and sessions appear to matter more than the architecture. These conclusions rest on 146 tapes, one fold split and one setting per neural model, so the small differences between models remain uncertain. Testing these models on DAS data is the next step.
 
 \section*{Use of Generative AI}
 I used an LLM assistant (Claude) to help me understand and debug code. All numbers come from scripts in the project repository, and all references were checked by DOI or arXiv identifier. As planned in the proposal, I also tested LLM-written descriptions of calls as CLAP prompts (Section~III-E).

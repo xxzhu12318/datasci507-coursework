@@ -117,14 +117,17 @@ if nn_models:
 
 # fig 7: confusion matrices (row-normalised), MFCC vs best model by mean accuracy
 best = max([m for m in models if m != "mfcc44_svm"], key=lambda m: per_fold[m][0].mean())
-fig, axs = plt.subplots(1, 2, figsize=(10, 4.8))
+fig, axs = plt.subplots(1, 2, figsize=(6.6, 3.3), sharey=True)
+names = [l.replace("_", " ") for l in labels]
 for ax, m in zip(axs, ("mfcc44_svm", best)):
     C = confusion_matrix(P.label, P[m], labels=labels, normalize="true")
     ax.imshow(C, cmap="Blues", vmin=0, vmax=1)
-    ax.set_title(f"{NAMES[m]} (acc {accuracy_score(P.label, P[m]):.2f})", fontsize=9)
-    ax.set_xticks(range(len(labels)), [l.replace("_", " ") for l in labels], rotation=90, fontsize=5)
-    ax.set_yticks(range(len(labels)), [l.replace("_", " ") for l in labels], fontsize=5)
-    ax.set_xlabel("predicted", fontsize=8)
-axs[0].set_ylabel("true", fontsize=8)
-fig.tight_layout(); fig.savefig(FIG / "fig7_confusion.png", dpi=200)
+    ax.set_title(f"{NAMES[m]} (acc {accuracy_score(P.label, P[m]):.2f})", fontsize=8)
+    # x axis: species numbers; y axis: number and name (keeps the panels compact)
+    ax.set_xticks(range(len(labels)), [str(i + 1) for i in range(len(labels))], fontsize=4.5, rotation=90)
+    ax.set_yticks(range(len(labels)), [f"{n} ({i + 1})" for i, n in enumerate(names)], fontsize=5)
+    ax.tick_params(length=1.5, pad=1)
+    ax.set_xlabel("predicted species (number)", fontsize=7)
+axs[0].set_ylabel("true species", fontsize=7)
+fig.tight_layout(w_pad=0.5); fig.savefig(FIG / "fig7_confusion.png", dpi=300, bbox_inches="tight", pad_inches=0.02)
 print("best learned model:", NAMES[best])
